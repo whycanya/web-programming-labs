@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Идентификатор группы (организации или автора проекта) -->
+  <groupId>NIC</groupId>
+  <!-- Идентификатор самого проекта (артефакта) -->
+  <artifactId>mvnweb</artifactId>
+  <!-- Версия проекта (метка SNAPSHOT означает активную стадию разработки) -->
+  <version>0.0.1-SNAPSHOT</version>
+  <!-- Тип упаковываемого приложения: WAR-архив для веб-приложений -->
+  <packaging>war</packaging>
+
+  <name>mvnweb Maven Webapp</name>
+  <!-- Ссылка на сайт проекта (по умолчанию шаблонная) -->
+  <url>http://www.example.com</url>
+
+  <properties>
+    <!-- Кодировка исходных файлов проекта -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Версия Java, используемая для исходного кода и компиляции -->
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+  </properties>
+
+  <!-- Секция зависимостей проекта (библиотек, необходимых для работы и тестов) -->
+  <dependencies>
+    <!-- Зависимость для модульного тестирования кода (JUnit) -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.1</version>
+      <!-- Область действия: библиотека используется только на этапе тестирования -->
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <!-- Секция настройки процесса сборки проекта -->
+  <build>
+    <!-- Имя результирующего WAR-файла после сборки -->
+    <finalName>mvnweb</finalName>
+    <pluginManagement><!-- Управление версиями плагинов во избежание использования дефолтных значений Maven -->
+      <plugins>
+        <!-- Плагин для очистки директории target перед новой сборкой -->
+        <plugin>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.4.0</version>
+        </plugin>
+        <!-- Плагин для копирования ресурсов проекта (файлов контента, свойств) в target -->
+        <!-- см. http://maven.apache.org/ref/current/maven-core/default-bindings.html#Plugin_bindings_for_war_packaging -->
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+        <!-- Плагин компиляции исходных Java-файлов -->
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+        </plugin>
+        <!-- Плагин для автоматического запуска юнит-тестов (Surefire) -->
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.3.0</version>
+        </plugin>
+        <!-- Плагин для сборки всех классов, ресурсов и зависимостей в единый WAR-архив -->
+        <plugin>
+          <artifactId>maven-war-plugin</artifactId>
+          <version>3.4.0</version>
+        </plugin>
+        <!-- Плагин для установки собранного артефакта в локальный репозиторий (.m2) -->
+        <plugin>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>3.1.2</version>
+        </plugin>
+        <!-- Плагин для выгрузки (развертывания) артефактов в удаленный репозиторий -->
+        <plugin>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>3.1.2</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
